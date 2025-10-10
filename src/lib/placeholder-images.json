@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Avatar for Ava Sinclair",
+      "imageUrl": "https://picsum.photos/seed/101/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Avatar for LUME Creative",
+      "imageUrl": "https://picsum.photos/seed/102/100/100",
+      "imageHint": "abstract texture"
+    },
+    {
+      "id": "user-3",
+      "description": "Avatar for Marco Bianchi",
+      "imageUrl": "https://picsum.photos/seed/103/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "user-4",
+      "description": "Avatar for Nova Digital",
+      "imageUrl": "https://picsum.photos/seed/104/100/100",
+      "imageHint": "minimalist logo"
+    },
+    {
+      "id": "project-1",
+      "description": "Project image for 'E-commerce Website Redesign'",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "website design"
+    },
+    {
+      "id": "project-2",
+      "description": "Project image for 'Mobile App UI/UX'",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "app interface"
+    },
+    {
+      "id": "project-3",
+      "description": "Project image for 'Brand Identity & Logo Design'",
+      "imageUrl": "https://picsum.photos/seed/203/600/400",
+      "imageHint": "brand logo"
+    },
+    {
+      "id": "project-4",
+      "description": "Project image for 'Social Media Campaign'",
+      "imageUrl": "https://picsum.photos/seed/204/600/400",
+      "imageHint": "social media"
+    },
+    {
+      "id": "project-5",
+      "description": "Project image for 'Product Photography'",
+      "imageUrl": "https://picsum.photos/seed/205/600/400",
+      "imageHint": "product shot"
+    },
+    {
+      "id": "project-6",
+      "description": "Project image for 'Animated Explainer Video'",
+      "imageUrl": "https://picsum.photos/seed/206/600/400",
+      "imageHint": "animation motion"
+    },
+    {
+      "id": "portfolio-1",
+      "description": "Portfolio item 1",
+      "imageUrl": "https://picsum.photos/seed/301/600/400",
+      "imageHint": "graphic design"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Portfolio item 2",
+      "imageUrl": "https://picsum.photos/seed/302/600/400",
+      "imageHint": "web development"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "Portfolio item 3",
+      "imageUrl": "https://picsum.photos/seed/303/600/400",
+      "imageHint": "logo branding"
+    },
+    {
+      "id": "portfolio-4",
+      "description": "Portfolio item 4",
+      "imageUrl": "https://picsum.photos/seed/304/600/400",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "portfolio-5",
+      "description": "Portfolio item 5",
+      "imageUrl": "https://picsum.photos/seed/305/600/400",
+      "imageHint": "photography still"
+    },
+    {
+      "id": "portfolio-6",
+      "description": "Portfolio item 6",
+      "imageUrl": "https://picsum.photos/seed/306/600/400",
+      "imageHint": "video production"
+    }
+  ]
 }
