@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { users } from '@/lib/placeholder-data';
-import { CollabosphereIcon } from '../icons';
+import { Logo } from '../icons';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,8 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
             <Link href="/" className="flex items-center gap-2 font-bold">
-              <CollabosphereIcon className="h-6 w-6" />
-              <span className="font-headline text-lg">Collabosphere</span>
+              <Logo className="h-8 w-8" />
             </Link>
           </div>
           <nav className="flex items-center gap-4 text-sm font-medium">
