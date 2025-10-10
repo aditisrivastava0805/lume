@@ -71,7 +71,7 @@ export function PlannerBoard() {
                 </h2>
                 <div className={`bg-muted/50 rounded-lg p-4 flex flex-col gap-4 min-h-[500px] transition-colors ${snapshot.isDraggingOver ? 'bg-accent' : ''}`}>
                   {column.status === 'Backlog' && (
-                    <Card className="bg-background">
+                    <Card className="bg-background hover:bg-accent transition-colors cursor-pointer">
                       <CardHeader>
                         <CardTitle className="text-base flex items-center gap-2">
                           <FileText className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function PlannerBoard() {
                             {...provided.draggableProps}
                             {...provided.dragHandleProps}
                           >
-                            <Card className={`w-full ${snapshot.isDragging ? 'shadow-lg' : ''}`}>
+                            <Card className={`w-full hover:bg-accent transition-colors cursor-pointer ${snapshot.isDragging ? 'shadow-lg' : ''}`}>
                               <CardHeader>
                                 <CardTitle className="text-base">
                                   {task.title}
