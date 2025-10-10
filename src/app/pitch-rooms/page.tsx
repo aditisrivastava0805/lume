@@ -1,11 +1,11 @@
+import Link from 'next/link';
 import { pitches, users } from '@/lib/placeholder-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Mic, Calendar, CircleDollarSign } from 'lucide-react';
-import { format, formatDistanceToNowStrict } from 'date-fns';
+import { formatDistanceToNowStrict } from 'date-fns';
 
 export default function PitchRoomsPage() {
 
@@ -22,9 +22,11 @@ export default function PitchRoomsPage() {
           </h1>
           <p className="text-muted-foreground">Live creative matchmaking. Post a challenge, get ideas.</p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2" />
-          Post a Challenge
+        <Button asChild>
+          <Link href="/pitch-rooms/new">
+            <PlusCircle className="mr-2" />
+            Post a Challenge
+          </Link>
         </Button>
       </div>
 
@@ -63,9 +65,11 @@ export default function PitchRoomsPage() {
                         <span>Pitch ends {timeLeft}</span>
                     </div>
                 </div>
-                <Button className="w-full">
-                  <Mic className="mr-2" />
-                  Pitch Your Idea
+                <Button asChild className="w-full">
+                  <Link href={`/pitch-rooms/${pitch.id}`}>
+                    <Mic className="mr-2" />
+                    Pitch Your Idea
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>
