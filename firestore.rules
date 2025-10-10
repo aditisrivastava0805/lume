@@ -1,0 +1,139 @@
+/**
+ * @file Firestore Security Rules for Collabosphere Platform
+ * @description This ruleset enforces a user-ownership model for user profiles and a combination of ownership and shared access for projects and content. It also enables visit tracking.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile information, accessible only to the user themselves.
+ * - /projects/{projectId}: Stores project listings, accessible for reading by anyone, but creation, updates, and deletion are restricted to the project owner (brand).
+ * - /chats/{chatId}/messages/{messageId}: Stores chat messages. Access control is not implemented in this prototype, so it defaults to no access.
+ * - /projects/{projectId}/content_items/{contentItemId}: Stores content items related to projects. Creation, updates, and deletion are restricted to the project owner (brand).
+ * - /visits/{visitId}: Tracks user visits. Access control is not implemented in this prototype, so it defaults to no access.
+ *
+ * Key Security Decisions:
+ * - User profiles are strictly private; only the authenticated user can read or write their own profile.
+ * - Projects are publicly readable, but only the project owner (brand) can modify them.
+ * - Chat messages and visits do not have access control implemented in this prototype.
+ * - Listing of user profiles and visits is disallowed for all users for privacy reasons.
+ * - Ambiguous relationships default to the most secure interpretation (no access).
+ *
+ * Denormalization for Authorization:
+ * - Projects include a `brandId` field to directly indicate the project owner, enabling efficient authorization checks without requiring additional reads.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profile data.
+     * @path /users/{userId}
+     * @allow (create, update, get, list): If the authenticated user's ID matches the userId in the path.
+     *   Example (create): request.auth.uid == 'user123'
+     *   Example (update): request.auth.uid == 'user123'
+     *   Example (get): request.auth.uid == 'user123'
+     *   Example (list): request.auth.uid == 'user123'
+     * @deny (create, update, get, list): If the authenticated user's ID does not match the userId in the path.
+     *   Example (create): request.auth.uid == 'user456' (but path is /users/user123)
+     *   Example (update): request.auth.uid == 'user456' (but path is /users/user123)
+     *   Example (get): request.auth.uid == 'user456' (but path is /users/user123)
+     *   Example (list): request.auth.uid == 'user456' (but path is /users/user123)
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // Listing user profiles is not permitted.
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+
+    /**
+     * @description Controls access to project data.  Anyone can read, but only the brand (owner) can create, update, or delete.
+     * @path /projects/{projectId}
+     * @allow (get, list): If true (public read access).
+     *   Example (get): Any user can retrieve a project.
+     *   Example (list): Any user can list projects.
+     * @allow (create): If the authenticated user's ID matches the brandId in the request data.
+     *   Example (create): request.auth.uid == 'brand123' && request.resource.data.brandId == 'brand123'
+     * @allow (update, delete): If the authenticated user's ID matches the brandId in the existing project data.
+     *   Example (update): request.auth.uid == 'brand123' && resource.data.brandId == 'brand123'
+     *   Example (delete): request.auth.uid == 'brand123' && resource.data.brandId == 'brand123'
+     * @deny (create): If the authenticated user's ID does not match the brandId in the request data.
+     *   Example (create): request.auth.uid == 'hacker456' && request.resource.data.brandId == 'brand123'
+     * @deny (update, delete): If the authenticated user's ID does not match the brandId in the existing project data or the document doesn't exist.
+     *   Example (update): request.auth.uid == 'hacker456' && resource.data.brandId == 'brand123'
+     *   Example (delete): request.auth.uid == 'hacker456' && resource.data.brandId == 'brand123'
+     * @principle Public read access with owner-only writes, enforcing ownership for modifications.
+     */
+    match /projects/{projectId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      function isOwner(brandId) {
+        return request.auth.uid == brandId;
+      }
+      function isExistingOwner(brandId) {
+          return isOwner(brandId);
+      }
+
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.brandId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.brandId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.brandId == request.auth.uid;
+    }
+
+    /**
+     * @description Controls access to chat messages within a specific chat.  No access control implemented.
+     * @path /chats/{chatId}/messages/{messageId}
+     * @allow (get, list, create, update, delete): Never.
+     * @principle No access control implemented.
+     */
+    match /chats/{chatId}/messages/{messageId} {
+          allow read, write: if false;
+    }
+
+    /**
+     * @description Controls access to content items within a specific project.  Only the project owner (brand) can create, update, or delete.
+     * @path /projects/{projectId}/content_items/{contentItemId}
+     * @allow (get, list): If true.
+     * @allow (create): If the authenticated user is the owner of the parent project.
+     *   Example: User 'brand123' creating a content item for project 'project456' where project456.brandId == 'brand123'.
+     * @allow (update, delete): If the authenticated user is the owner of the parent project.
+     *   Example: User 'brand123' updating a content item for project 'project456' where project456.brandId == 'brand123'.
+     * @deny (create, update, delete): If the authenticated user is not the owner of the parent project.
+     *   Example: User 'hacker789' attempting to create, update, or delete a content item for project 'project456' where project456.brandId == 'brand123'.
+     * @principle Owner-only writes, enforcing ownership for modifications to content items.
+     */
+    match /projects/{projectId}/content_items/{contentItemId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      function isProjectOwner(projectId) {
+        return get(/databases/$(database)/documents/projects/$(projectId)).data.brandId == request.auth.uid;
+      }
+       function isExistingProjectOwner(projectId) {
+         return isProjectOwner(projectId);
+      }
+      allow get, list: if true;
+      allow create: if isSignedIn() && isProjectOwner(projectId);
+      allow update: if isSignedIn() && isProjectOwner(projectId);
+      allow delete: if isSignedIn() && isProjectOwner(projectId);
+    }
+
+    /**
+     * @description Controls access to visit tracking data.  No access control implemented.
+     * @path /visits/{visitId}
+     * @allow (get, list, create, update, delete): Never.
+     * @principle No access control implemented.
+     */
+    match /visits/{visitId} {
+          allow read, write: if false;
+    }
+  }
+}

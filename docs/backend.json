@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile on the Collabosphere platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "profileType": {
+          "type": "string",
+          "description": "Type of user profile (e.g., brand, creator)."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Array of skills the user possesses.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "experience": {
+          "type": "string",
+          "description": "Description of the user's professional experience."
+        },
+        "portfolioUrls": {
+          "type": "array",
+          "description": "URLs of the user's portfolio items.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Indicates whether the user's profile is verified."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "profileType"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents a project listed by a brand.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Project entity."
+        },
+        "brandId": {
+          "type": "string",
+          "description": "Reference to UserProfile representing the brand posting the project. (Relationship: UserProfile 1:N Project)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the project."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the project requirements."
+        },
+        "budget": {
+          "type": "number",
+          "description": "The budget allocated for the project."
+        },
+        "timeline": {
+          "type": "string",
+          "description": "The timeline for the project's completion."
+        },
+        "goal": {
+          "type": "string",
+          "description": "The project's goals."
+        },
+        "creatorIds": {
+          "type": "array",
+          "description": "References to UserProfiles representing creators who are working on the project. (Relationship: UserProfile N:N Project)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "brandId",
+        "title",
+        "description",
+        "budget",
+        "timeline",
+        "goal"
+      ]
+    },
+    "ChatMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a message in a chat conversation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChatMessage entity."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to UserProfile representing the sender of the message. (Relationship: UserProfile 1:N ChatMessage)"
+        },
+        "recipientId": {
+          "type": "string",
+          "description": "Reference to UserProfile representing the recipient of the message. (Relationship: UserProfile 1:N ChatMessage)"
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp of when the message was sent.",
+          "format": "date-time"
+        },
+        "fileUrls": {
+          "type": "array",
+          "description": "URLs of files shared within the message.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "recipientId",
+        "message",
+        "timestamp"
+      ]
+    },
+    "ContentItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContentItem",
+      "type": "object",
+      "description": "Represents a content item within the content planner.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContentItem entity."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project that this content item belongs to. (Relationship: Project 1:N ContentItem)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the content item."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the content item (e.g., planned, in progress, completed)."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "The due date for the content item.",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any notes associated with the content item."
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "title",
+        "status",
+        "dueDate"
+      ]
+    },
+    "Visit": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Visit",
+      "type": "object",
+      "description": "Represents a visit to the Collabosphere platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Visit entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile that is visiting. (Relationship: UserProfile 1:N Visit)"
+        },
+        "signInTime": {
+          "type": "string",
+          "description": "Timestamp of when the user signed in.",
+          "format": "date-time"
+        },
+        "signOutTime": {
+          "type": "string",
+          "description": "Timestamp of when the user signed out.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "signInTime"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Secured via path-based ownership using the userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Stores project listings, with brandId indicating the project owner. Includes a denormalized copy of brandId for authorization independence.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "The unique identifier for the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/chats/{chatId}/messages/{messageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Stores chat messages within a specific chat. Secured based on chatId.",
+          "params": [
+            {
+              "name": "chatId",
+              "description": "The unique identifier for the chat."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier for the message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}/content_items/{contentItemId}",
+        "definition": {
+          "entityName": "ContentItem",
+          "schema": {
+            "$ref": "#/backend/entities/ContentItem"
+          },
+          "description": "Stores content items related to a specific project. Secured based on projectId.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "The unique identifier for the project."
+            },
+            {
+              "name": "contentItemId",
+              "description": "The unique identifier for the content item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/visits/{visitId}",
+        "definition": {
+          "entityName": "Visit",
+          "schema": {
+            "$ref": "#/backend/entities/Visit"
+          },
+          "description": "Tracks user visits to the platform. Secured via the visitId.",
+          "params": [
+            {
+              "name": "visitId",
+              "description": "The unique identifier for the visit."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to provide a secure and scalable backend for the Collabosphere platform, focusing on user profiles, projects, chat, content planning, and visit tracking. The structure emphasizes authorization independence by using path-based ownership for user-specific data and denormalization where necessary. Segregation of data with different security requirements is also implemented.\n\nUser profiles are stored under `/users/{userId}`, ensuring that each user's profile data is secured based on their unique ID. Projects are stored under `/projects/{projectId}`, with the `brandId` field indicating the owner. To support efficient querying of projects by brand, a denormalized copy of the brand's ID will exist within each project document, enabling secure and efficient listing of projects owned by a brand. Chat messages are located within `/chats/{chatId}/messages/{messageId}`, supporting direct messaging between users. Content items are stored under `/projects/{projectId}/content_items/{contentItemId}` to link them directly to projects. Visit tracking is enabled via `/visits/{visitId}`, which captures the timestamp and the user ID of a user's sign-in and sign-out times.\n\nThis design ensures authorization independence, as security rules can directly reference the `userId` or `brandId` within the documents. The structure also supports the required QAPs by segregating data into collections with homogeneous security needs (e.g., user profiles, projects, chat messages), enabling secure `list` operations without relying on filtering."
+  }
+}
