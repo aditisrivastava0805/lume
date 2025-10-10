@@ -227,8 +227,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "google.com"
     ]
   },
   "firestore": {
@@ -325,3 +324,5 @@
     "reasoning": "The Firestore structure is designed to provide a secure and scalable backend for the Collabosphere platform, focusing on user profiles, projects, chat, content planning, and visit tracking. The structure emphasizes authorization independence by using path-based ownership for user-specific data and denormalization where necessary. Segregation of data with different security requirements is also implemented.\n\nUser profiles are stored under `/users/{userId}`, ensuring that each user's profile data is secured based on their unique ID. Projects are stored under `/projects/{projectId}`, with the `brandId` field indicating the owner. To support efficient querying of projects by brand, a denormalized copy of the brand's ID will exist within each project document, enabling secure and efficient listing of projects owned by a brand. Chat messages are located within `/chats/{chatId}/messages/{messageId}`, supporting direct messaging between users. Content items are stored under `/projects/{projectId}/content_items/{contentItemId}` to link them directly to projects. Visit tracking is enabled via `/visits/{visitId}`, which captures the timestamp and the user ID of a user's sign-in and sign-out times.\n\nThis design ensures authorization independence, as security rules can directly reference the `userId` or `brandId` within the documents. The structure also supports the required QAPs by segregating data into collections with homogeneous security needs (e.g., user profiles, projects, chat messages), enabling secure `list` operations without relying on filtering."
   }
 }
+
+    
