@@ -34,56 +34,37 @@ export function PlannerBoard() {
   const onDragEnd = (result: DropResult) => {
     const { destination, source, draggableId } = result;
 
+    // Exit if the user drops outside of a droppable area
     if (!destination) {
       return;
     }
 
+    // Exit if the user drops the item back into its original position
     if (
       destination.droppableId === source.droppableId &&
       destination.index === source.index
     ) {
       return;
     }
+
+    // Find the task that was moved
+    const movedTask = tasks.find(t => t.id === draggableId);
+    if (!movedTask) return;
+
+    // Create an updated version of the task with the new status
+    const updatedTask = {
+      ...movedTask,
+      status: destination.droppableId as TaskStatus,
+    };
+
+    // Create a new array of tasks, excluding the moved task
+    const remainingTasks = tasks.filter(t => t.id !== draggableId);
     
-    const startColumnStatus = source.droppableId as TaskStatus;
-    const finishColumnStatus = destination.droppableId as TaskStatus;
+    // Insert the updated task into the new position
+    remainingTasks.splice(destination.index, 0, updatedTask);
 
-    const newTasks = Array.from(tasks);
-    const movedTaskIndex = newTasks.findIndex(t => t.id === draggableId);
-    
-    if (movedTaskIndex === -1) return;
-
-    const [movedTask] = newTasks.splice(movedTaskIndex, 1);
-    const updatedTask = { ...movedTask, status: finishColumnStatus };
-
-    // Find the correct new index in the overall tasks array
-    const tasksInFinishColumn = newTasks.filter(t => t.status === finishColumnStatus);
-    let newIndex = newTasks.findIndex(t => t.status === finishColumnStatus && newTasks.indexOf(t) >= destination.index);
-
-    if (newIndex === -1) {
-        // If the column is empty or we're dropping at the end
-        if (tasksInFinishColumn.length > 0) {
-            const lastTaskIndex = newTasks.lastIndexOf(tasksInFinishColumn[tasksInFinishColumn.length - 1]);
-            newIndex = lastTaskIndex + 1;
-        } else {
-            // Find the first task of the next column and insert before it
-            const columnIndex = columns.findIndex(c => c.status === finishColumnStatus);
-            let nextColumnTaskIndex = -1;
-            for (let i = columnIndex + 1; i < columns.length; i++) {
-                nextColumnTaskIndex = newTasks.findIndex(t => t.status === columns[i].status);
-                if (nextColumnTaskIndex !== -1) break;
-            }
-            if (nextColumnTaskIndex !== -1) {
-                 newIndex = nextColumnTaskIndex;
-            } else {
-                 newIndex = newTasks.length;
-            }
-        }
-    }
-    
-    newTasks.splice(destination.index, 0, updatedTask);
-
-    setTasks(newTasks);
+    // Update the state
+    setTasks(remainingTasks);
   };
   
   return (
