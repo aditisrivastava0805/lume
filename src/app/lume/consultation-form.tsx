@@ -18,7 +18,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Loader2, Send, CheckCircle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Please enter your name.' }),
@@ -30,6 +29,13 @@ const formSchema = z.object({
     .string()
     .min(30, { message: 'Please provide some details about your project.' }),
   budget: z.string().min(1, { message: 'Please enter an estimated budget.' }),
+  brandIdentity: z
+    .string()
+    .min(10, { message: 'Please tell us a bit about your brand.' }),
+  endGoal: z
+    .string()
+    .min(10, { message: 'Please describe your project\'s end goal.' }),
+  extraInfo: z.string().optional(),
 });
 
 export function ConsultationForm() {
@@ -45,6 +51,9 @@ export function ConsultationForm() {
       email: '',
       projectDetails: '',
       budget: '',
+      brandIdentity: '',
+      endGoal: '',
+      extraInfo: '',
     },
   });
 
@@ -124,6 +133,40 @@ export function ConsultationForm() {
         />
         <FormField
           control={form.control}
+          name="brandIdentity"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Who is your brand?</FormLabel>
+              <FormControl>
+                <Textarea
+                  placeholder="Describe your brand's personality, target audience, and values..."
+                  rows={3}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+         <FormField
+          control={form.control}
+          name="endGoal"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>What is your end goal?</FormLabel>
+              <FormControl>
+                <Textarea
+                  placeholder="What does success look like for this project? e.g., Increase sales by 30%, grow social media following..."
+                  rows={3}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
           name="projectDetails"
           render={({ field }) => (
             <FormItem>
@@ -147,6 +190,23 @@ export function ConsultationForm() {
               <FormLabel>Estimated Budget</FormLabel>
               <FormControl>
                 <Input placeholder="e.g., $50,000+" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+         <FormField
+          control={form.control}
+          name="extraInfo"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Anything else? (Optional)</FormLabel>
+              <FormControl>
+                <Textarea
+                  placeholder="Any other details, links, or documents you'd like to share?"
+                  rows={3}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
