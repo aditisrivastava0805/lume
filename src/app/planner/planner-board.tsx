@@ -29,13 +29,7 @@ const columns: { title: string; status: TaskStatus }[] = [
 ];
 
 export function PlannerBoard() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [isBrowser, setIsBrowser] = useState(false);
-
-  useEffect(() => {
-    setTasks(initialTasks);
-    setIsBrowser(true);
-  }, []);
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
   const onDragEnd = (result: DropResult) => {
     const { destination, source, draggableId } = result;
@@ -61,10 +55,6 @@ export function PlannerBoard() {
     setTasks(updatedTasks);
   };
   
-  if (!isBrowser) {
-      return null;
-  }
-
   return (
     <DragDropContext onDragEnd={onDragEnd}>
       <div className="flex-1 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6 items-start">
