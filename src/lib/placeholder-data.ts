@@ -25,7 +25,13 @@ export interface Project {
 export interface Task {
   id: string;
   title: string;
-  status: 'Backlog' | 'In Progress' | 'Completed';
+  status:
+    | 'Backlog'
+    | 'First Changes'
+    | 'Second Round'
+    | 'Review'
+    | 'Final Round'
+    | 'Finished';
   project: string;
 }
 
@@ -132,10 +138,10 @@ export const projects: Project[] = [
 ];
 
 export const tasks: Task[] = [
-  { id: 'task-1', title: 'Draft initial wireframes', status: 'Completed', project: 'E-commerce Website Redesign' },
-  { id: 'task-2', title: 'Develop user personas', status: 'Completed', project: 'Mobile App UI/UX' },
-  { id: 'task-3', title: 'Create high-fidelity mockups', status: 'In Progress', project: 'E-commerce Website Redesign' },
-  { id: 'task-4', title: 'Build interactive prototype', status: 'In Progress', project: 'Mobile App UI/UX' },
+  { id: 'task-1', title: 'Draft initial wireframes', status: 'Second Round', project: 'E-commerce Website Redesign' },
+  { id: 'task-2', title: 'Develop user personas', status: 'First Changes', project: 'Mobile App UI/UX' },
+  { id: 'task-3', title: 'Create high-fidelity mockups', status: 'First Changes', project: 'E-commerce Website Redesign' },
+  { id: 'task-4', title: 'Build interactive prototype', status: 'Backlog', project: 'Mobile App UI/UX' },
   { id: 'task-5', title: 'Plan user testing sessions', status: 'Backlog', project: 'Mobile App UI/UX' },
   { id: 'task-6', title: 'Finalize color palette and typography', status: 'Backlog', project: 'Brand Identity & Logo Design' },
 ];
