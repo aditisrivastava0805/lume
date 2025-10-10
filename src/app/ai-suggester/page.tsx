@@ -7,9 +7,9 @@ export default function AiSuggesterPage() {
       <div className="max-w-3xl mx-auto">
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline text-3xl">AI Talent Suggester</CardTitle>
+            <CardTitle className="font-headline text-3xl">AI Creative Partner</CardTitle>
             <CardDescription className="text-base">
-              Describe your project and budget, and let our AI recommend the perfect creative professionals for the job.
+              Describe your project to get talent recommendations, or ask any creative question to brainstorm ideas, refine concepts, and get expert advice.
             </CardDescription>
           </CardHeader>
           <CardContent>
