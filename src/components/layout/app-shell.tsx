@@ -9,6 +9,7 @@ import {
   PieChart,
   Sparkles,
   User,
+  Mic,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ import {
 
 const navItems = [
   { href: '/', label: 'Projects', icon: Briefcase },
+  { href: '/pitch-rooms', label: 'Pitch Rooms', icon: Mic },
   { href: '/planner', label: 'Content Planner', icon: PieChart },
   {
     href: '/ai-suggester',

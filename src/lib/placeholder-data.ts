@@ -42,6 +42,16 @@ export interface Message {
   timestamp: string;
 }
 
+export interface Pitch {
+  id: string;
+  brandName: string;
+  challengeTitle: string;
+  challengeDescription: string;
+  category: string;
+  endDate: string;
+  budget: number;
+}
+
 export const users: User[] = [
   {
     id: 'user-1',
@@ -78,6 +88,20 @@ export const users: User[] = [
     isVerified: true,
     role: 'Brand',
   },
+   {
+    id: 'user-5',
+    name: 'Aroma Coffee Co.',
+    avatar: PlaceHolderImages.find((i) => i.id === 'user-5')?.imageUrl || '',
+    isVerified: false,
+    role: 'Brand',
+  },
+  {
+    id: 'user-6',
+    name: 'EcoWear',
+    avatar: PlaceHolderImages.find((i) => i.id === 'user-6')?.imageUrl || '',
+    isVerified: true,
+    role: 'Brand',
+  }
 ];
 
 export const projects: Project[] = [
@@ -152,3 +176,24 @@ export const messages: Message[] = [
     {id: 'msg-3', senderId: 'user-4', text: 'We\'re looking to redesign our main landing page. It needs to be modern, fast, and highly converting. I can send over the brief.', timestamp: '10:02 AM'},
     {id: 'msg-4', senderId: 'user-1', text: 'Sounds exciting! Yes, please send it over. What\'s your budget and timeline for this?', timestamp: '10:03 AM'},
 ]
+
+export const pitches: Pitch[] = [
+  {
+    id: 'pitch-1',
+    brandName: 'Aroma Coffee Co.',
+    challengeTitle: '2-Week Social Media Push for New Coffee Brand',
+    challengeDescription: 'We are launching a new line of single-origin coffee beans and need a creative and engaging social media campaign to generate buzz and drive initial sales. The target audience is young professionals who appreciate quality and ethical sourcing.',
+    category: 'Social Media',
+    endDate: '2024-11-15',
+    budget: 2500
+  },
+  {
+    id: 'pitch-2',
+    brandName: 'EcoWear',
+    challengeTitle: 'T-Shirt Design for Sustainability Campaign',
+    challengeDescription: 'Design a powerful and visually appealing t-shirt graphic that communicates our commitment to sustainability. The winning design will be featured in our upcoming "Wear the Change" collection.',
+    category: 'Graphic Design',
+    endDate: '2024-11-20',
+    budget: 1000
+  }
+];

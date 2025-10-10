@@ -25,6 +25,18 @@
       "imageHint": "minimalist logo"
     },
     {
+      "id": "user-5",
+      "description": "Avatar for Aroma Coffee Co.",
+      "imageUrl": "https://picsum.photos/seed/105/100/100",
+      "imageHint": "coffee logo"
+    },
+    {
+      "id": "user-6",
+      "description": "Avatar for EcoWear",
+      "imageUrl": "https://picsum.photos/seed/106/100/100",
+      "imageHint": "nature logo"
+    },
+    {
       "id": "project-1",
       "description": "Project image for 'E-commerce Website Redesign'",
       "imageUrl": "https://picsum.photos/seed/201/600/400",
