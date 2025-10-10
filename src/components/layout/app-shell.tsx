@@ -2,33 +2,28 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import {
   Briefcase,
   BadgeCheck,
   MessageSquare,
-  PanelLeft,
   PieChart,
-  Search,
   Sparkles,
   User,
+  ChevronDown,
 } from 'lucide-react';
-import {
-  SidebarProvider,
-  Sidebar,
-  SidebarHeader,
-  SidebarContent,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarFooter,
-  SidebarInset,
-} from '@/components/ui/sidebar';
+
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { users } from '@/lib/placeholder-data';
-import { cn } from '@/lib/utils';
 import { CollabosphereIcon } from '../icons';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const navItems = [
   { href: '/', label: 'Projects', icon: Briefcase },
@@ -39,71 +34,79 @@ const navItems = [
     icon: Sparkles,
   },
   { href: '/collaboration', label: 'Collaboration', icon: MessageSquare },
-  { href: '/profile', label: 'My Profile', icon: User },
 ];
 
 const currentUser = users[0];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex h-12 items-center gap-2 px-2">
-            <CollabosphereIcon className="size-8" />
-            <div className="flex flex-col">
-              <span className="text-lg font-semibold tracking-tighter text-sidebar-foreground">
-                Collabosphere
-              </span>
-            </div>
+    <div className="flex flex-col min-h-screen">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 items-center">
+          <div className="mr-4 flex items-center">
+            <Link href="/" className="flex items-center gap-2 font-bold">
+              <CollabosphereIcon className="h-6 w-6" />
+              <span className="font-headline text-lg">Collabosphere</span>
+            </Link>
           </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
+          <nav className="flex items-center gap-4 text-sm font-medium">
             {navItems.map((item) => (
-              <SidebarMenuItem key={item.label}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  className="w-full"
-                >
-                  <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              <Link
+                key={item.label}
+                href={item.href}
+                className="transition-colors hover:text-foreground/80 text-foreground/60"
+              >
+                {item.label}
+              </Link>
             ))}
-             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname === '/lume'} className="w-full bg-sidebar-foreground/5 border border-sidebar-border hover:bg-sidebar-foreground/10 text-sidebar-foreground">
+          </nav>
+          <div className="flex flex-1 items-center justify-end gap-4">
+            <nav className="flex items-center gap-2">
+               <Button variant="outline" asChild>
                 <Link href="/lume">
-                  <BadgeCheck />
-                  <span>LUME Agency Access</span>
+                  <BadgeCheck className="mr-2"/>
+                  LUME Agency
                 </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter>
-          <div className="flex items-center gap-3 p-2">
-            <Avatar className="h-10 w-10">
-              <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
-              <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="font-semibold text-sidebar-foreground">
-                {currentUser.name}
-              </span>
-              <span className="text-xs text-sidebar-foreground/70">
-                {currentUser.role}
-              </span>
-            </div>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="relative h-8 w-8 rounded-full"
+                  >
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
+                      <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{currentUser.name}</p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {currentUser.role}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                     <Link href="/profile">
+                        <User className="mr-2 h-4 w-4" />
+                        <span>My Profile</span>
+                      </Link>
+                  </DropdownMenuItem>
+                   <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    Log out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </nav>
           </div>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
-    </SidebarProvider>
+        </div>
+      </header>
+      <main className="flex-1">{children}</main>
+    </div>
   );
 }
