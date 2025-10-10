@@ -1,4 +1,4 @@
-import { PlannerClient } from './planner-client';
+import { PlannerBoard } from './planner-board';
 
 export default function PlannerPage() {
   return (
@@ -6,7 +6,7 @@ export default function PlannerPage() {
       <h1 className="font-headline text-3xl font-bold tracking-tight">
         Content Planner
       </h1>
-      <PlannerClient />
+      <PlannerBoard />
     </div>
   );
 }
