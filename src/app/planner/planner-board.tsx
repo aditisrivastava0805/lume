@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   DragDropContext,
   Droppable,
@@ -44,15 +44,46 @@ export function PlannerBoard() {
     ) {
       return;
     }
+    
+    const startColumnStatus = source.droppableId as TaskStatus;
+    const finishColumnStatus = destination.droppableId as TaskStatus;
 
-    const updatedTasks = tasks.map((task) => {
-      if (task.id === draggableId) {
-        return { ...task, status: destination.droppableId as TaskStatus };
-      }
-      return task;
-    });
+    const newTasks = Array.from(tasks);
+    const movedTaskIndex = newTasks.findIndex(t => t.id === draggableId);
+    
+    if (movedTaskIndex === -1) return;
 
-    setTasks(updatedTasks);
+    const [movedTask] = newTasks.splice(movedTaskIndex, 1);
+    const updatedTask = { ...movedTask, status: finishColumnStatus };
+
+    // Find the correct new index in the overall tasks array
+    const tasksInFinishColumn = newTasks.filter(t => t.status === finishColumnStatus);
+    let newIndex = newTasks.findIndex(t => t.status === finishColumnStatus && newTasks.indexOf(t) >= destination.index);
+
+    if (newIndex === -1) {
+        // If the column is empty or we're dropping at the end
+        if (tasksInFinishColumn.length > 0) {
+            const lastTaskIndex = newTasks.lastIndexOf(tasksInFinishColumn[tasksInFinishColumn.length - 1]);
+            newIndex = lastTaskIndex + 1;
+        } else {
+            // Find the first task of the next column and insert before it
+            const columnIndex = columns.findIndex(c => c.status === finishColumnStatus);
+            let nextColumnTaskIndex = -1;
+            for (let i = columnIndex + 1; i < columns.length; i++) {
+                nextColumnTaskIndex = newTasks.findIndex(t => t.status === columns[i].status);
+                if (nextColumnTaskIndex !== -1) break;
+            }
+            if (nextColumnTaskIndex !== -1) {
+                 newIndex = nextColumnTaskIndex;
+            } else {
+                 newIndex = newTasks.length;
+            }
+        }
+    }
+    
+    newTasks.splice(destination.index, 0, updatedTask);
+
+    setTasks(newTasks);
   };
   
   return (
